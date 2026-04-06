@@ -15,5 +15,7 @@ def transform_data(df):
         'Quantity_Sold': 'sum',
         'total_price': 'sum'
     }).reset_index()
+    
+    summary['avg_price'] = summary['total_price'] / summary['Quantity_Sold']
 
     return df, summary
